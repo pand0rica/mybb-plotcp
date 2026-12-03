@@ -5,6 +5,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [1.1.0] – Unreleased
 
+### Added
+
+- New hook `plotcp_plot_published` (args: `pid`, `plot`, `submitted_uid`,
+  `actor_uid`) after the team publishes a plot. RPG Economy uses it to reward
+  the account that submitted the plot.
+
 ### Changed
 
 - **Plotting groups moved to the separate [Plotting Groups](https://github.com/pand0rica/plottinggroups)
