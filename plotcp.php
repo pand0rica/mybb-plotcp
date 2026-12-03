@@ -176,6 +176,15 @@ switch ($action) {
         $db->update_query('plotcp_plots',
             ['visible' => 1, 'published_dateline' => TIME_NOW], 'pid = ' . $pid);
         Plotcp_Alerts::sendPlotPublished($plot, Plotcp_Database::getPlotGids($pid));
+
+        // Integration hook (e.g. RPG Economy rewards the submitter)
+        $plotcp_hook_args = [
+            'pid'           => $pid,
+            'plot'          => $plot,
+            'submitted_uid' => (int)$plot['submitted_uid'],
+            'actor_uid'     => (int)$mybb->user['uid'],
+        ];
+        $plugins->run_hooks('plotcp_plot_published', $plotcp_hook_args);
         redirect('plotcp.php?action=view&pid=' . $pid, $lang->plotcp_published);
         break;
 

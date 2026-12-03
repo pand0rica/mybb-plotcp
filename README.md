@@ -36,6 +36,9 @@ installed.
   and year 0 included, proleptic Gregorian calendar) – dated plots appear
   automatically in the [RPG Calendar](https://github.com/pand0rica/mybb-rpgcalendar)
   month view via its provider hook
+- **Integration hook** `plotcp_plot_published`: other plugins can react when the
+  team publishes a plot, e.g. RPG Economy
+  rewards the account that submitted it
 
 ## Requirements
 
@@ -48,6 +51,8 @@ installed.
   alerts to group members); without it plotcp works without any group features
 - **Optional:** RPG Calendar (rpgcalendar) ≥ 1.0.0 – dated plots then appear
   in the calendar; without it nothing happens
+- **Optional:** RPG Economy (rpgeconomy) – accounts can earn currency when their
+  submitted plot is published (configured in RPG Economy's earning catalog)
 - **Optional:** EnhancedAccountSwitcher – "new group" alerts then go to main
   accounts only instead of all accounts
 - **Optional:** [Logbook](https://github.com/pand0rica/mybb-logbooks) – linked scenes
@@ -173,6 +178,26 @@ No configuration needed. If the RPG Calendar plugin is installed, every
 **published** plot with a date automatically appears in the month view as a
 chip with the CSS class `rpgcalendar_event--plot` and as a row in the
 important-events table. Previews are never delivered to the calendar.
+
+### RPG Economy (rewards for submitted plots)
+
+No configuration in plotcp needed. If RPG Economy is installed, its earning
+catalog offers the event **"Plot submission published"** (ACP → Configuration →
+RPG Economy → Earning catalog → Add catalog entry). The account that submitted the plot
+receives the amount when the team publishes it. By default accounts in plotcp's
+team groups get nothing (option "Exclude team members" in the catalog entry).
+
+### Developer hook
+
+`plotcp_plot_published` runs after the team has published a plot, with an array
+argument:
+
+| Key | Content |
+|---|---|
+| `pid` | plot id |
+| `plot` | plot row (state before publishing, `visible` is still `0`) |
+| `submitted_uid` | uid of the account that submitted the plot |
+| `actor_uid` | uid of the team member who published it |
 
 ### Current plots variable
 
